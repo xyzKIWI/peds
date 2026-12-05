@@ -76,7 +76,7 @@ h1 {
 .controls label {
   display: flex;
   flex-direction: column;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
   min-width: 0;
 }
@@ -92,6 +92,7 @@ h1 {
   min-width: 0;
   width: 100%;
   box-sizing: border-box;
+  min-height: 44px;
 }
 .controls input:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
 .age-entry { display: grid; grid-template-columns: 1fr 64px; gap: 4px; }
@@ -104,8 +105,9 @@ h1 {
   color: var(--text);
   font-size: 16px; /* 低於 16px 時 iPhone 點下拉會自動放大頁面 */
 }
+.age-entry select { min-height: 44px; }
 .new-patient-btn {
-  min-height: 40px;
+  min-height: 44px;
   padding: 8px 12px;
   border: 1px solid var(--accent);
   border-radius: 8px;
@@ -116,7 +118,7 @@ h1 {
 }
 .tabs {
   display: flex;
-  gap: 4px;
+  gap: 8px;
   overflow-x: auto;
   margin: 8px -16px 0;
   padding: 0 16px;
@@ -125,7 +127,7 @@ h1 {
 .tabs::-webkit-scrollbar { display: none; }
 .tab {
   padding: 8px 14px;
-  min-height: 36px;
+  min-height: 44px;
   border: 1px solid var(--border);
   background: var(--bg);
   color: var(--text);
@@ -256,8 +258,8 @@ main {
 .quick-dose-value .unit { font-size: 14px; font-weight: 400; color: var(--muted); }
 .quick-dose-sub { grid-column: 1 / -1; font-size: 12px; color: var(--muted); }
 .quick-dose-cap { display: inline-block; margin-left: 6px; color: var(--warn); font-weight: 600; }
-.quick-dose-ref { font-size: 11px; color: var(--muted); margin: 6px 0 0; }
-.tab-raw { font-size: 11px; font-weight: 400; color: var(--muted); }
+.quick-dose-ref { font-size: 12px; color: var(--muted); margin: 6px 0 0; }
+.tab-raw { font-size: 12px; font-weight: 400; color: var(--muted); }
 .dose-row-ref { padding: 4px 0; }
 .dose-row-ref .dose-label, .dose-row-ref .dose-label strong { font-size: 12px; font-weight: 400; color: var(--muted); }
 .dose-row-ref .dose-value { font-size: 13px; font-weight: 600; color: var(--muted); }
@@ -308,7 +310,7 @@ main {
   margin-bottom: 4px;
 }
 .ind-meta {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
   margin-top: 2px;
 }
@@ -328,7 +330,7 @@ main {
 }
 .tag-pill {
   display: inline-block;
-  font-size: 10px;
+  font-size: 11px;
   padding: 1px 6px;
   border-radius: 4px;
   margin-left: 4px;
@@ -365,7 +367,7 @@ main {
 .blocked-dose { background: var(--warn-soft); color: var(--warn-text); font-weight: 700; }
 .protocol-panel { border-top: 1px dashed var(--border); padding-top: 10px; }
 .protocol-controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; }
-.protocol-controls label { display: flex; flex-direction: column; gap: 3px; color: var(--muted); font-size: 11px; }
+.protocol-controls label { display: flex; flex-direction: column; gap: 3px; color: var(--muted); font-size: 12px; }
 .protocol-result { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .protocol-dose { border: 1px solid var(--border); border-radius: 8px; padding: 8px; background: var(--bg); }
 .protocol-dose h3 { font-size: 13px; margin: 0 0 6px; }
@@ -373,8 +375,8 @@ main {
 .protocol-dose .secondary { font-size: 12px; color: var(--muted); }
 .order-conversion { margin-top: 8px; padding: 7px 8px; border-radius: 7px; background: #fff7ed; color: #9a3412; }
 .order-conversion strong { display: block; font-size: 17px; }
-.order-conversion span { display: block; margin-top: 2px; font-size: 11px; }
-.dose-limits { font-size: 11px; color: var(--muted); padding: 6px 0; border-top: 1px dashed var(--border); }
+.order-conversion span { display: block; margin-top: 2px; font-size: 12px; }
+.dose-limits { font-size: 13px; color: var(--muted); padding: 6px 0; border-top: 1px dashed var(--border); }
 .fluid-calc {
   background: var(--card);
   padding: 12px;
@@ -398,7 +400,7 @@ button.export-btn {
 .footer-info {
   text-align: center;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   padding: 20px 0;
 }
 .page-foot { margin: 8px 0 0; }
@@ -418,9 +420,13 @@ button.export-btn {
   .drug-list-grid .drug-card { margin-bottom: 0; }
 }
 @media (max-width: 699px) {
+  h1 { font-size: 15px; margin: 0 0 2px; }
   .controls { grid-template-columns: 1fr 1fr; }
-  .controls label:nth-of-type(3) { grid-column: 1 / -1; }
-  .new-patient-btn { grid-column: 1 / -1; }
+  /* 搜尋與新病人鈕併成同一列，壓低黏頂頁首 */
+  .controls label:nth-of-type(3) { grid-column: 1 / 2; }
+  .new-patient-btn { grid-column: 2 / 3; white-space: nowrap; }
+  /* 右緣淡出：提示分類標籤還能往右滑 */
+  .tabs { -webkit-mask-image: linear-gradient(to right, #000 88%, transparent); mask-image: linear-gradient(to right, #000 88%, transparent); }
   .protocol-controls { grid-template-columns: 1fr; }
   .protocol-result { grid-template-columns: 1fr; }
 }
@@ -508,7 +514,7 @@ button.export-btn {
 }
 .drug-detail-content.open { display: block; }
 .drug-detail-content dl { margin: 0; }
-.drug-detail-content dt { font-weight: 700; color: var(--text); margin-top: 6px; font-size: 11px; }
+.drug-detail-content dt { font-weight: 700; color: var(--text); margin-top: 6px; font-size: 12px; }
 .drug-detail-content dt:first-child { margin-top: 0; }
 .drug-detail-content dd { margin: 2px 0 0 0; color: var(--muted); white-space: pre-wrap; }
 /* PALS algorithm view */
@@ -771,7 +777,7 @@ button.export-btn {
 .drug-group-form .form-meta {
   display: flex;
   gap: 6px;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
   margin-bottom: 6px;
   flex-wrap: wrap;
@@ -1760,7 +1766,7 @@ render();
     background:var(--card, #fff); color:var(--text, #1f2937); border:1px solid var(--border, #e2e8f0);
     border-radius:12px; padding:12px; box-shadow:0 4px 16px rgba(0,0,0,.25); font-size:13px;}
   #fbPanel.open{display:block;}
-  #fbPanel textarea{width:100%; height:64px; box-sizing:border-box; font:inherit; font-size:13px;
+  #fbPanel textarea{width:100%; height:64px; box-sizing:border-box; font:inherit; font-size:16px;
     border:1px solid var(--border, #cbd5e1); border-radius:8px; padding:6px 8px; resize:vertical;
     background:var(--bg, #fff); color:inherit;}
   #fbPanel .row{display:flex; gap:6px; margin-top:8px; align-items:center; flex-wrap:wrap;}
@@ -1769,6 +1775,10 @@ render();
   #fbPanel .primary{background:#0e7490; border-color:#0e7490; color:#fff;}
   #fbPanel .hint{color:var(--muted, #64748b); font-size:11px; margin-top:6px;}
   #fbCount{color:var(--muted, #64748b); font-size:11px; margin-left:auto;}
+  @media (max-width: 699px){
+    #fbBtn{width:40px; height:40px; font-size:18px; opacity:.85;}
+    #fbPanel{bottom:62px;}
+  }
 </style>
 <button id="fbBtn" title="回饋盲點">💬</button>
 <div id="fbPanel">
