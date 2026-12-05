@@ -19,6 +19,10 @@
   --emergency: #f59e0b;
   --emergency-soft: #fef3c7;
   --ok: #059669;
+  /* 淺色底上的文字色：對比 ≥4.5:1（--warn/--emergency 本色只當邊框與圖示） */
+  --warn-text: #b91c1c;
+  --emergency-text: #92400e;
+  --ok-text: #047857;
   --star: #f59e0b;
   --shadow: 0 1px 3px rgba(0,0,0,0.08);
 }
@@ -35,6 +39,8 @@
     --warn-soft: #7f1d1d;
     --emergency: #fbbf24;
     --emergency-soft: #78350f;
+    --warn-text: #fca5a5;
+    --emergency-text: #fcd34d;
     --shadow: 0 1px 3px rgba(0,0,0,0.4);
   }
 }
@@ -88,7 +94,7 @@ h1 {
   box-sizing: border-box;
 }
 .controls input:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
-.age-entry { display: grid; grid-template-columns: 1fr 62px; gap: 4px; }
+.age-entry { display: grid; grid-template-columns: 1fr 64px; gap: 4px; }
 .age-entry select,
 .protocol-controls select {
   padding: 8px 6px;
@@ -96,7 +102,7 @@ h1 {
   border-radius: 8px;
   background: var(--bg);
   color: var(--text);
-  font-size: 14px;
+  font-size: 16px; /* 低於 16px 時 iPhone 點下拉會自動放大頁面 */
 }
 .new-patient-btn {
   min-height: 40px;
@@ -284,7 +290,7 @@ main {
 }
 .notes-warning {
   background: var(--warn-soft);
-  color: var(--warn);
+  color: var(--warn-text);
   padding: 6px 8px;
   border-radius: 6px;
   margin-top: 6px;
@@ -308,7 +314,7 @@ main {
 }
 .disclaimer {
   background: var(--warn-soft);
-  color: var(--warn);
+  color: var(--warn-text);
   padding: 10px 14px;
   border-radius: 8px;
   font-size: 12px;
@@ -327,7 +333,7 @@ main {
   border-radius: 4px;
   margin-left: 4px;
   background: var(--emergency-soft);
-  color: var(--emergency);
+  color: var(--emergency-text);
   font-weight: 600;
   text-transform: uppercase;
 }
@@ -350,13 +356,13 @@ main {
   margin: 8px 0;
   font-size: 12px;
 }
-.age-check-note { background: var(--emergency-soft); color: var(--emergency); }
-.availability-banner { background: var(--emergency-soft); color: var(--emergency); font-weight: 600; }
-.availability-banner.available { background: #dcfce7; color: var(--ok); }
+.age-check-note { background: var(--emergency-soft); color: var(--emergency-text); }
+.availability-banner { background: var(--emergency-soft); color: var(--emergency-text); font-weight: 600; }
+.availability-banner.available { background: #dcfce7; color: var(--ok-text); }
 .availability-banner.unavailable,
-.availability-banner.verification_required { background: var(--warn-soft); color: var(--warn); }
+.availability-banner.verification_required { background: var(--warn-soft); color: var(--warn-text); }
 .monitoring-box { background: var(--accent-soft); color: var(--accent); }
-.blocked-dose { background: var(--warn-soft); color: var(--warn); font-weight: 700; }
+.blocked-dose { background: var(--warn-soft); color: var(--warn-text); font-weight: 700; }
 .protocol-panel { border-top: 1px dashed var(--border); padding-top: 10px; }
 .protocol-controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; }
 .protocol-controls label { display: flex; flex-direction: column; gap: 3px; color: var(--muted); font-size: 11px; }
@@ -438,7 +444,7 @@ button.export-btn {
   border-radius: 10px;
   margin-bottom: 4px;
 }
-.urgency-badge.acute { background: var(--warn-soft); color: var(--warn); }
+.urgency-badge.acute { background: var(--warn-soft); color: var(--warn-text); }
 .urgency-badge.maintenance { background: var(--accent-soft); color: var(--accent); }
 /* 長 dose-value text 溢出處理 */
 .dose-value {
@@ -470,12 +476,12 @@ button.export-btn {
   gap: 6px;
 }
 .contra-banner.severe { background: var(--warn); color: white; border: 2px solid var(--warn); }
-.contra-banner.moderate { background: var(--warn-soft); color: var(--warn); border: 1px solid var(--warn); }
-.contra-banner.mild { background: var(--emergency-soft); color: var(--emergency); border: 1px solid var(--emergency); }
+.contra-banner.moderate { background: var(--warn-soft); color: var(--warn-text); border: 1px solid var(--warn); }
+.contra-banner.mild { background: var(--emergency-soft); color: var(--emergency-text); border: 1px solid var(--emergency); }
 .contra-banner .icon { font-size: 18px; flex-shrink: 0; }
 .contra-reason { font-weight: 400; font-size: 12px; margin-top: 2px; }
 .kw-danger { color: var(--warn); font-weight: 700; }
-.kw-warn { color: var(--emergency); font-weight: 600; }
+.kw-warn { color: var(--emergency-text); font-weight: 600; }
 /* 藥典 detail 折疊區 */
 .drug-detail-toggle {
   margin-top: 8px;
@@ -1096,9 +1102,9 @@ function drugCard(drug) {
   let metaParts = buildMetaParts(drug);
 
   let tags = '';
-  if ((drug.tags || []).includes('emergency')) tags += '<span class="tag-pill" style="background:var(--warn-soft);color:var(--warn);">急救</span>';
-  if ((drug.tags || []).includes('rsi')) tags += '<span class="tag-pill" style="background:var(--warn-soft);color:var(--warn);">RSI</span>';
-  if ((drug.tags || []).includes('common')) tags += '<span class="tag-pill" style="background:#dcfce7;color:#059669;">常用</span>';
+  if ((drug.tags || []).includes('emergency')) tags += '<span class="tag-pill" style="background:var(--warn-soft);color:var(--warn-text);">急救</span>';
+  if ((drug.tags || []).includes('rsi')) tags += '<span class="tag-pill" style="background:var(--warn-soft);color:var(--warn-text);">RSI</span>';
+  if ((drug.tags || []).includes('common')) tags += '<span class="tag-pill" style="background:#dcfce7;color:var(--ok-text);">常用</span>';
   if (drug.availability?.status === 'shortage') tags += '<span class="tag-pill">缺藥</span>';
   if (drug.availability?.status === 'unavailable') tags += '<span class="tag-pill">無藥</span>';
   if (drug.availability?.status === 'verification_required') tags += '<span class="tag-pill">待確認</span>';
@@ -1589,9 +1595,9 @@ function drugGroupCard(group) {
 
   let tags = '';
   const allTags = new Set(group.flatMap(d => d.tags || []));
-  if (allTags.has('emergency')) tags += '<span class="tag-pill" style="background:var(--warn-soft);color:var(--warn);">急救</span>';
-  if (allTags.has('rsi')) tags += '<span class="tag-pill" style="background:var(--warn-soft);color:var(--warn);">RSI</span>';
-  if (allTags.has('common')) tags += '<span class="tag-pill" style="background:#dcfce7;color:#059669;">常用</span>';
+  if (allTags.has('emergency')) tags += '<span class="tag-pill" style="background:var(--warn-soft);color:var(--warn-text);">急救</span>';
+  if (allTags.has('rsi')) tags += '<span class="tag-pill" style="background:var(--warn-soft);color:var(--warn-text);">RSI</span>';
+  if (allTags.has('common')) tags += '<span class="tag-pill" style="background:#dcfce7;color:var(--ok-text);">常用</span>';
 
   let header = `<div class="drug-group-header">
     <div class="drug-head">
