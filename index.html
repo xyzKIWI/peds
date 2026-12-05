@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>兒科藥物劑量速算</title>
+<title>兒科藥物劑量速算｜急診臨床小工具</title>
+<meta name="theme-color" content="#16395b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316395b'/%3E%3Ctext x='16' y='22' font-size='18' font-weight='700' text-anchor='middle' fill='%2338bdf8' font-family='sans-serif'%3E%E5%85%92%3C/text%3E%3C/svg%3E">
 <style>
 * { box-sizing: border-box; }
 :root {
@@ -50,7 +52,7 @@ body {
   background: var(--bg);
   color: var(--text);
   line-height: 1.5;
-  font-size: 15px;
+  font-size: 16px;
 }
 header {
   position: sticky;
@@ -61,11 +63,13 @@ header {
   z-index: 100;
   box-shadow: var(--shadow);
 }
-h1 {
-  margin: 0 0 6px;
-  font-size: 16px;
-  font-weight: 700;
-}
+/* 深藍標題帶（全站一致，不黏頂）；下方淺色 header 才是黏頂工具列 */
+.site-hdr { background: linear-gradient(135deg, #16395b, #1e4d77); color: #fff; padding: 6px 16px 16px; }
+/* 左緣對齊下方黏頂工具列（工具列全寬、從 16px 起），不對齊置中的藥卡 */
+.site-hdr-inner { text-align: left; }
+.site-hdr h1 { margin: 0; font-size: 1.5rem; line-height: 1.35; font-weight: 700; color: #fff; }
+.site-hdr .ver { font-size: 12px; color: #cfe3f4; font-weight: 400; }
+@media (max-width: 680px) { .site-hdr h1 { font-size: 1.25rem; } }
 .controls {
   display: grid;
   grid-template-columns: 90px minmax(150px, 190px) minmax(150px, 1fr) auto;
@@ -409,18 +413,17 @@ button.export-btn {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  color: var(--muted);
-  font-size: 13px;
+  color: #bae6fd;
+  font-size: .875rem;
   text-decoration: none;
 }
 .back-home:hover { text-decoration: underline; }
-.top-back { padding: 0 16px; background: var(--bg); }
+.back-home:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 2px; border-radius: 4px; }
 @media (min-width: 700px) {
   .drug-list-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .drug-list-grid .drug-card { margin-bottom: 0; }
 }
 @media (max-width: 699px) {
-  h1 { font-size: 15px; margin: 0 0 2px; }
   .controls { grid-template-columns: 1fr 1fr; }
   /* 搜尋與新病人鈕併成同一列，壓低黏頂頁首 */
   .controls label:nth-of-type(3) { grid-column: 1 / 2; }
@@ -785,11 +788,13 @@ button.export-btn {
 </style>
 </head>
 <body>
-<!-- 回入口連結放在固定標題列上方：往下捲動時會捲走，不佔用固定列空間 -->
-<nav class="top-back"><a class="back-home" id="back-home" href="../">← 回急診臨床小工具</a></nav>
-<script>if (location.hostname.endsWith('github.io')) document.getElementById('back-home').href = '/ed-tools/';</script>
+<!-- 深藍標題帶（回首頁＋標題）不黏頂、往下捲動會捲走；下方 header 是黏頂工具列 -->
+<div class="site-hdr"><div class="site-hdr-inner">
+  <a class="back-home" id="back-home" href="../">← 急診臨床小工具</a>
+  <script>if (location.hostname.endsWith('github.io')) document.getElementById('back-home').href = '/ed-tools/';</script>
+  <h1>兒科藥物劑量速算 <span id="appver" class="ver">v2.5</span></h1>
+</div></div>
 <header>
-  <h1>兒科藥物劑量速算 <span id="appver" style="font-size:12px;color:var(--muted);font-weight:400;">v2.5</span></h1>
   <div class="controls">
     <label>體重 (kg)
       <input type="number" id="weight" step="0.1" min="0" max="120" placeholder="例 17.5" inputmode="decimal">

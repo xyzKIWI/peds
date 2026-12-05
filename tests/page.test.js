@@ -41,7 +41,7 @@ describe('頁面（瀏覽器）', { skip: playwright ? false : '未安裝 Playwr
 
   test('回入口連結：er.kiwi-ai.uk 上 href="../"', async () => {
     const { page, context } = await openPage(browser, { site: 'worker' });
-    assert.equal(await page.textContent('#back-home'), '← 回急診臨床小工具');
+    assert.equal(await page.textContent('#back-home'), '← 急診臨床小工具');
     assert.equal(await page.getAttribute('#back-home', 'href'), '../');
     await context.close();
   });
