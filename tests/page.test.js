@@ -52,7 +52,7 @@ describe('頁面（瀏覽器）', { skip: playwright ? false : '未安裝 Playwr
     await context.close();
   });
 
-  for (const [label, width] of [['手機 375px', 375], ['桌機 1280px', 1280]]) {
+  for (const [label, width] of [['小手機 320px', 320], ['手機 375px', 375], ['桌機 1280px', 1280]]) {
     test(`${label}：各分頁都沒有水平捲動`, async () => {
       const { page, context, errors } = await openPage(browser, { width, height: 812 });
       await setWeight(page, 20);
