@@ -24,6 +24,11 @@
   /* 淺色底上的文字色：對比 ≥4.5:1（--warn/--emergency 本色只當邊框與圖示） */
   --warn-text: #b91c1c;
   --emergency-text: #92400e;
+  /* 文字用藍（對比 ≥4.5:1）；--accent 本色只當邊框；實心按鈕／禁用橫幅用 -fill 色配白字 */
+  --accent-text: #1d4ed8;
+  --accent-fill: #2563eb;
+  --warn-fill: #dc2626;
+  --muted-on-soft: #4b5563;
   --ok-text: #047857;
   --star: #f59e0b;
   --shadow: 0 1px 3px rgba(0,0,0,0.08);
@@ -42,6 +47,10 @@
     --emergency: #fbbf24;
     --emergency-soft: #78350f;
     --warn-text: #fca5a5;
+    --accent-text: #93c5fd;
+    --accent-fill: #2563eb;
+    --warn-fill: #b91c1c;
+    --muted-on-soft: #cbd5e1;
     --emergency-text: #fcd34d;
     --shadow: 0 1px 3px rgba(0,0,0,0.4);
   }
@@ -109,14 +118,15 @@ header {
   color: var(--text);
   font-size: 16px; /* 低於 16px 時 iPhone 點下拉會自動放大頁面 */
 }
-.age-entry select { min-height: 44px; }
+.age-entry select,
+.protocol-controls select { min-height: 44px; }
 .new-patient-btn {
   min-height: 44px;
   padding: 8px 12px;
   border: 1px solid var(--accent);
   border-radius: 8px;
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: 700;
   cursor: pointer;
 }
@@ -143,7 +153,7 @@ header {
   display: inline-flex;
   align-items: center;
 }
-.tab.active { background: var(--accent); color: white; border-color: var(--accent); }
+.tab.active { background: var(--accent-fill); color: white; border-color: var(--accent-fill); }
 .search-bar {
   padding: 8px 10px;
   border: 1px solid var(--border);
@@ -225,7 +235,7 @@ main {
 }
 .code {
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-text);
   padding: 1px 6px;
   border-radius: 4px;
   font-family: ui-monospace, monospace;
@@ -256,12 +266,12 @@ main {
   margin: 8px 0 4px;
 }
 .quick-dose-label { font-size: 14px; color: var(--text); }
-.quick-dose-label strong { color: var(--accent); font-size: 16px; }
-.quick-dose-freq { color: var(--muted); font-size: 12px; margin-left: 4px; }
+.quick-dose-label strong { color: var(--accent-text); font-size: 16px; }
+.quick-dose-freq { color: var(--muted-on-soft); font-size: 12px; margin-left: 4px; }
 .quick-dose-value { font-size: 26px; font-weight: 700; color: var(--text); text-align: right; white-space: nowrap; }
-.quick-dose-value .unit { font-size: 14px; font-weight: 400; color: var(--muted); }
-.quick-dose-sub { grid-column: 1 / -1; font-size: 12px; color: var(--muted); }
-.quick-dose-cap { display: inline-block; margin-left: 6px; color: var(--warn); font-weight: 600; }
+.quick-dose-value .unit { font-size: 14px; font-weight: 400; color: var(--muted-on-soft); }
+.quick-dose-sub { grid-column: 1 / -1; font-size: 12px; color: var(--muted-on-soft); }
+.quick-dose-cap { display: inline-block; margin-left: 6px; color: var(--warn-text); font-weight: 600; }
 .quick-dose-ref { font-size: 12px; color: var(--muted); margin: 6px 0 0; }
 .tab-raw { font-size: 12px; font-weight: 400; color: var(--muted); }
 .dose-row-ref { padding: 4px 0; }
@@ -281,7 +291,7 @@ main {
 .dose-value {
   font-size: 17px;
   font-weight: 700;
-  color: var(--accent);
+  color: var(--accent-text);
   text-align: right;
   white-space: nowrap;
 }
@@ -310,7 +320,7 @@ main {
 .ind-label {
   font-size: 13px;
   font-weight: 600;
-  color: var(--accent);
+  color: var(--accent-text);
   margin-bottom: 4px;
 }
 .ind-meta {
@@ -345,7 +355,7 @@ main {
 }
 .weight-summary {
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-text);
   padding: 8px 12px;
   border-radius: 8px;
   font-size: 13px;
@@ -367,7 +377,7 @@ main {
 .availability-banner.available { background: #dcfce7; color: var(--ok-text); }
 .availability-banner.unavailable,
 .availability-banner.verification_required { background: var(--warn-soft); color: var(--warn-text); }
-.monitoring-box { background: var(--accent-soft); color: var(--accent); }
+.monitoring-box { background: var(--accent-soft); color: var(--accent-text); }
 .blocked-dose { background: var(--warn-soft); color: var(--warn-text); font-weight: 700; }
 .protocol-panel { border-top: 1px dashed var(--border); padding-top: 10px; }
 .protocol-controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; }
@@ -375,7 +385,7 @@ main {
 .protocol-result { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .protocol-dose { border: 1px solid var(--border); border-radius: 8px; padding: 8px; background: var(--bg); }
 .protocol-dose h3 { font-size: 13px; margin: 0 0 6px; }
-.protocol-dose .primary { font-size: 19px; font-weight: 700; color: var(--accent); }
+.protocol-dose .primary { font-size: 19px; font-weight: 700; color: var(--accent-text); }
 .protocol-dose .secondary { font-size: 12px; color: var(--muted); }
 .order-conversion { margin-top: 8px; padding: 7px 8px; border-radius: 7px; background: #fff7ed; color: #9a3412; }
 .order-conversion strong { display: block; font-size: 17px; }
@@ -389,7 +399,7 @@ main {
   margin: 8px 0;
 }
 .fluid-calc .formula { font-family: ui-monospace, monospace; font-size: 14px; }
-.fluid-calc .result { font-size: 22px; font-weight: 700; color: var(--accent); margin-top: 4px; }
+.fluid-calc .result { font-size: 22px; font-weight: 700; color: var(--accent-text); margin-top: 4px; }
 .bands { font-size: 13px; }
 .bands div { padding: 4px 0; }
 button.export-btn {
@@ -454,7 +464,7 @@ button.export-btn {
   margin-bottom: 4px;
 }
 .urgency-badge.acute { background: var(--warn-soft); color: var(--warn-text); }
-.urgency-badge.maintenance { background: var(--accent-soft); color: var(--accent); }
+.urgency-badge.maintenance { background: var(--accent-soft); color: var(--accent-text); }
 /* 長 dose-value text 溢出處理 */
 .dose-value {
   white-space: normal;
@@ -465,7 +475,7 @@ button.export-btn {
 /* PALS refractory note */
 .pals-refractory {
   background: var(--warn-soft);
-  color: var(--warn);
+  color: var(--warn-text);
   padding: 8px 12px;
   border-radius: 6px;
   margin: 8px 0;
@@ -484,19 +494,20 @@ button.export-btn {
   align-items: flex-start;
   gap: 6px;
 }
-.contra-banner.severe { background: var(--warn); color: white; border: 2px solid var(--warn); }
+.contra-banner.severe { background: var(--warn-fill); color: white; border: 2px solid var(--warn-fill); }
 .contra-banner.moderate { background: var(--warn-soft); color: var(--warn-text); border: 1px solid var(--warn); }
 .contra-banner.mild { background: var(--emergency-soft); color: var(--emergency-text); border: 1px solid var(--emergency); }
 .contra-banner .icon { font-size: 18px; flex-shrink: 0; }
 .contra-reason { font-weight: 400; font-size: 12px; margin-top: 2px; }
-.kw-danger { color: var(--warn); font-weight: 700; }
+.kw-danger { color: var(--warn-text); font-weight: 700; }
 .kw-warn { color: var(--emergency-text); font-weight: 600; }
 /* 藥典 detail 折疊區 */
 .drug-detail-toggle {
+  min-height: 44px;
   margin-top: 8px;
   padding: 8px 10px;
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-text);
   border-radius: 6px;
   font-size: 12px;
   cursor: pointer;
@@ -567,7 +578,7 @@ button.export-btn {
 .pals-decision .question {
   font-weight: 700;
   font-size: 14px;
-  color: var(--warn);
+  color: var(--warn-text);
   margin-bottom: 8px;
 }
 .pals-branch {
@@ -610,13 +621,15 @@ button.export-btn {
   font-size: 11px;
   padding: 1px 6px;
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-text);
   border-radius: 4px;
   margin-bottom: 4px;
   font-weight: 600;
 }
 .pals-drug-row {
   display: flex;
+  flex-wrap: wrap; /* 窄螢幕（320 px）時劑量換到下一行，不撐出水平捲動 */
+  gap: 0 8px;
   justify-content: space-between;
   align-items: baseline;
   padding: 6px 8px;
@@ -630,7 +643,7 @@ button.export-btn {
   flex: 1;
 }
 .pals-drug-row .drug-route { font-size: 11px; color: var(--muted); }
-.pals-drug-row .drug-dose { font-weight: 700; color: var(--accent); white-space: nowrap; }
+.pals-drug-row .drug-dose { font-weight: 700; color: var(--accent-text); white-space: nowrap; margin-left: auto; text-align: right; }
 .pals-energy {
   display: flex;
   justify-content: space-between;
@@ -639,7 +652,7 @@ button.export-btn {
   border-radius: 6px;
   margin: 4px 0;
   font-size: 13px;
-  color: var(--warn);
+  color: var(--warn-text);
 }
 .pals-energy .label { font-weight: 600; }
 .pals-energy .val { font-weight: 700; }
@@ -676,9 +689,11 @@ button.export-btn {
   border-top: 1px solid var(--border);
 }
 .pals-figure-link {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-text);
   padding: 6px 12px;
   border-radius: 6px;
   text-decoration: none;
@@ -739,7 +754,7 @@ button.export-btn {
   margin: 8px 0;
   text-align: center;
   font-size: 12px;
-  color: var(--muted);
+  color: var(--muted-on-soft);
   background: var(--accent-soft);
   border-radius: 6px;
   padding: 6px 10px;
@@ -1347,12 +1362,12 @@ function renderDrugMini(drugId) {
   const drug = findDrug(drugId);
   if (!drug) return '';
   if (drug.availability && drug.availability.status !== 'available') {
-    return `<div class="pals-drug-row"><div class="drug-name-mini">${drug.generic}<div class="drug-route">${drug.route || ''}</div></div><div class="drug-dose" style="color:var(--warn);font-size:11px;">${drug.availability.label}<br>不顯示院內快捷劑量</div></div>`;
+    return `<div class="pals-drug-row"><div class="drug-name-mini">${drug.generic}<div class="drug-route">${drug.route || ''}</div></div><div class="drug-dose" style="color: var(--warn-text);font-size:11px;">${drug.availability.label}<br>不顯示院內快捷劑量</div></div>`;
   }
   let doseHtml = '';
   if (drug.indications) {
     doseHtml = drug.indications.map(ind => {
-      return `<div style="margin-bottom:4px;"><div style="font-size:11px;color:var(--accent);font-weight:600;">${ind.label}</div><div class="pals-drug-row"><div class="drug-name-mini">${drug.generic.split('—')[0].trim()}<div class="drug-route">${ind.route || drug.route}</div></div><div class="drug-dose">${miniDoseLine(drug, ind.calc)}</div></div></div>`;
+      return `<div style="margin-bottom:4px;"><div style="font-size:11px;color: var(--accent-text);font-weight:600;">${ind.label}</div><div class="pals-drug-row"><div class="drug-name-mini">${drug.generic.split('—')[0].trim()}<div class="drug-route">${ind.route || drug.route}</div></div><div class="drug-dose">${miniDoseLine(drug, ind.calc)}</div></div></div>`;
     }).join('');
   } else {
     doseHtml = `<div class="pals-drug-row"><div class="drug-name-mini">${drug.generic.split('—')[0].trim()}<div class="drug-route">${drug.route}</div></div><div class="drug-dose">${miniDoseLine(drug, drug.calc)}</div></div>`;
@@ -1406,7 +1421,7 @@ function renderPALSAlgorithm(algo) {
       html += `<div class="pals-criteria-card"><div class="crit-label">${d.label}</div><ul style="padding-left:16px;margin:4px 0;">`;
       d.criteria.forEach(c => html += `<li>${c}</li>`);
       html += `</ul>`;
-      if (d.action) html += `<div style="margin-top:4px;font-size:12px;color:var(--accent);">→ ${d.action}</div>`;
+      if (d.action) html += `<div style="margin-top:4px;font-size:12px;color: var(--accent-text);">→ ${d.action}</div>`;
       html += `</div>`;
     });
     html += `</div></div>`;
