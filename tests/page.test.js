@@ -15,8 +15,8 @@ describe('頁尾靜態內容（不需瀏覽器；頁尾來自 main 的 PR #2）'
   });
   test('頁尾列出資料來源，校對日與 _meta.last_updated 一致', () => {
     assert.match(foot, /資料來源：<\/b>Lexicomp \/ Nelson \/ UpToDate/);
-    assert.ok(foot.includes(`資料查核：${data._meta.last_updated}`));
-    assert.ok(html.includes(`資料查核：${data._meta.last_updated}</div>`), '原本的校對日頁尾仍在');
+    assert.ok(foot.includes(`資料校對：${data._meta.last_updated}`));
+    assert.ok(html.includes(`資料校對：${data._meta.last_updated}</div>`), '原本的校對日頁尾仍在');
   });
   test('頁尾只有一份（沒有重複的免責聲明或回入口連結）', () => {
     assert.equal(html.split('id="back-home"').length - 1, 1);
