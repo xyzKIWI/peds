@@ -74,8 +74,12 @@ header {
 }
 /* 深藍標題帶（全站一致，不黏頂）；下方淺色 header 才是黏頂工具列 */
 .site-hdr { background: linear-gradient(135deg, #16395b, #1e4d77); color: #fff; padding: 6px 16px 16px; }
-/* 左緣對齊下方黏頂工具列（工具列全寬、從 16px 起），不對齊置中的藥卡 */
+/* 標題帶、黏頂工具列和下方藥卡共用同一條左緣：寬螢幕時三者都收進 868px（＝main 900px 扣左右 16px）置中 */
 .site-hdr-inner { text-align: left; }
+@media (min-width: 900px) {
+  .site-hdr-inner, header > .controls { max-width: 868px; margin-left: auto; margin-right: auto; }
+  header > .tabs { max-width: 868px; margin: 8px auto 0; padding: 0; }
+}
 .site-hdr h1 { margin: 0; font-size: 1.5rem; line-height: 1.35; font-weight: 700; color: #fff; }
 .site-hdr .ver { font-size: 12px; color: #cfe3f4; font-weight: 400; }
 @media (max-width: 680px) { .site-hdr h1 { font-size: 1.25rem; } }
@@ -845,13 +849,13 @@ button.export-btn {
 <main>
   <div id="weight-summary"></div>
   <div id="drug-list"></div>
-  <div class="footer-info">⭐ 釘選只儲存藥品偏好；體重與年齡不會帶到下一位病人 · 網頁更新：2026-12-25 · 資料校對：2026-09-21</div>
+  <div class="footer-info">⭐ 釘選只儲存藥品偏好；體重與年齡不會帶到下一位病人 · 網頁更新：2026-12-30 · 資料校對：2026-09-21</div>
   <!-- 標準頁尾（ed-tool-template 格式）：免責＋資料來源；文字取自 peds_drugs.json 的 _meta -->
   <div class="page-foot">
     <div class="disclaimer">
       ⚠️ <b>免責：</b>本工具僅供臨床決策輔助參考，不取代臨床判斷、官方仿單與最新指引，使用前請自行核對原始資料來源。
       個人速算工具。僅供臨床醫師快速參考，最終劑量以主治醫師臨床判斷為準。藥碼以高醫 HIS 為準，請於開藥前再次核對。<br>
-      <b>資料來源：</b>Lexicomp / Nelson / UpToDate，並與高醫速算表（初版）及小兒常用藥丹交叉核對；各藥卡下方另列 📚 個別來源。（網頁更新：2026-12-25｜資料校對：2026-09-21）
+      <b>資料來源：</b>Lexicomp / Nelson / UpToDate，並與高醫速算表（初版）及小兒常用藥丹交叉核對；各藥卡下方另列 📚 個別來源。（網頁更新：2026-12-30｜資料校對：2026-09-21）
     </div>
   </div>
 </main>
